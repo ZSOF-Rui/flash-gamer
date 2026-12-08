@@ -13,7 +13,7 @@
 - **仓库**：<https://github.com/ZSOF-Rui/flash-gamer>，`main` 分支，公开，CC BY-NC 4.0（仅限非商业）。
 - **发布方式**：GitHub Actions 全自动——推 `v*` tag → 四平台构建 → 建 Release → 清单回写 `main` → 触发站点部署。
 - **原 Qoder Sites 镜像**：已设为 private（访问 401），项目保留，可恢复或删除；站点唯一入口是上面的自定义域名。
-- **接手身份**：dsh。需要仓库写权限与 GitHub Actions 使用权限；4399 测试账号由项目所有者**线下**提供，仓库里没有。
+- **接手身份**：dsh（DeepSeek Harness，本机 `D:\DeepSeek Harness`）。需要仓库写权限与 GitHub Actions 使用权限；4399 测试账号由项目所有者**线下**提供，仓库里没有。dsh 打开本项目时会自动读取仓库根 `AGENTS.md`（项目准则），`flash-4399-compat` skill 已装进 `D:\dsh\skills\`。
 
 ## 1. 使命与边界
 
@@ -61,6 +61,7 @@ v0.4.1 的内容：在线型游戏 CORS 兼容修复、解析跳过 1×1 探针 
 ## 4. 仓库地图
 
 ```
+AGENTS.md            # dsh 项目准则入口（打开本目录时自动读取，优先于全局准则）
 src/
   main.js            # 主进程：窗口、单实例锁、CORS(onHeadersReceived)、webview 注入、smoke harness
   preload.js / browser-preload.js
@@ -199,12 +200,13 @@ AP_DATA_DIR=... AP_SMOKE=full AP_SMOKE_BROWSER_FLASH=1 \
 
 ## 9. 交接的 Skill 与 Agent
 
-| 名称 | 类型 | 仓库文件 | 本机安装位置 |
-| --- | --- | --- | --- |
-| flash-4399-compat | Skill | [`docs/handoff/skills/flash-4399-compat/SKILL.md`](handoff/skills/flash-4399-compat/SKILL.md) | `D:\QoderData\.qoder\skills\flash-4399-compat\SKILL.md` |
-| flash-4399-compat | Agent（便携） | [`docs/handoff/agents/flash-4399-compat.md`](handoff/agents/flash-4399-compat.md) | `D:\QoderData\.qoder\agents\flash-4399-compat.md` |
-| Flash 4399 兼容排查 | Agent（应用内） | [`docs/handoff/agents/Flash 4399 兼容排查.md`](handoff/agents/Flash%204399%20兼容排查.md) | `D:\QoderData\.qoder\agents\Flash 4399 兼容排查.md` |
+| 名称 | 类型 | 仓库文件 | dsh 安装位置（本机已装） | Qoder 安装位置（原宿主） |
+| --- | --- | --- | --- | --- |
+| flash-4399-compat | Skill | [`docs/handoff/skills/flash-4399-compat/SKILL.md`](handoff/skills/flash-4399-compat/SKILL.md) | `D:\dsh\skills\flash-4399-compat\SKILL.md`（`~/.dsh/skills` 符号链接指向 `D:\dsh\skills`，打开 dsh 即可用） | `D:\QoderData\.qoder\skills\flash-4399-compat\SKILL.md` |
+| flash-4399-compat | Agent（便携） | [`docs/handoff/agents/flash-4399-compat.md`](handoff/agents/flash-4399-compat.md) | dsh 无公开的自定义 agent 文件格式（agents ledger 为空）；职责已并入 skill + 仓库根 `AGENTS.md`，此文件留作参考 | `D:\QoderData\.qoder\agents\flash-4399-compat.md` |
+| Flash 4399 兼容排查 | Agent（应用内） | [`docs/handoff/agents/Flash 4399 兼容排查.md`](handoff/agents/Flash%204399%20兼容排查.md) | 同上 | `D:\QoderData\.qoder\agents\Flash 4399 兼容排查.md` |
 
+- dsh 入口：全局准则 `~/.dsh/AGENTS.md`（本机 `C:\Users\Administrator\.dsh\AGENTS.md`）的「项目入口」已登记本项目；打开 `F:\Program\4399` 时优先读仓库根 `AGENTS.md`。
 - Qoder 用户资源目录本机为 `D:\QoderData\.qoder\`；换机器按实际根目录放置。
 - Agent 依赖 `flash-4399-compat` skill 与 chrome-devtools MCP 插件。
 - 除这三个项目专属资产外，机器上其它 skill（latex、docx、remotion 等）是用户级通用技能，与本项目无关，不随项目交接。
@@ -234,7 +236,7 @@ AP_DATA_DIR=... AP_SMOKE=full AP_SMOKE_BROWSER_FLASH=1 \
 
 - [ ] `git clone https://github.com/ZSOF-Rui/flash-gamer && cd flash-gamer && npm ci`
 - [ ] `npm start` 确认应用可运行；用一次性 `AP_DATA_DIR` 跑一次 smoke（见第 8 节），截图确认渲染。
-- [ ] 阅读 [docs/handoff/skills/flash-4399-compat/SKILL.md](handoff/skills/flash-4399-compat/SKILL.md)，按 [docs/handoff/README.md](handoff/README.md) 安装 skill 与 agent。
+- [ ] 确认 `D:\dsh\skills\flash-4399-compat\SKILL.md` 存在（skill 已随交接装好）；重装参考 [docs/handoff/skills/flash-4399-compat/SKILL.md](handoff/skills/flash-4399-compat/SKILL.md) 与 [docs/handoff/README.md](handoff/README.md)。
 - [ ] 确认 GitHub 仓库写权限、Actions 可运行；本地配好代理。
 - [ ] 向项目所有者获取 4399 测试账号（线下，勿入库）。
 - [ ] 打开官网与 Release，按第 6.3 节做一次只读验证。
