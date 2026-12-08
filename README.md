@@ -155,7 +155,7 @@ GitHub Pages 以提交 SHA 作为构建版本并据此去重，在 tag 上直接
 
 ## 官网
 
-`site/` 是纯静态站点（无构建步骤）：首页介绍功能，`download.html` 负责按平台选择安装版或免安装包。推送到 `main` 后由 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 只把这几个公开文件发布到 GitHub Pages；发布 `v*` 标签时 `build.yml` 会先生成更新清单再部署一次。`site/dist/` 是同一份站点内容（含 `updates/` 清单）的部署副本，用于 Qoder Sites。
+`site/` 是纯静态站点（无构建步骤）：首页介绍功能，`download.html` 负责按平台选择安装版或免安装包。推送到 `main` 后由 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 只把这几个公开文件发布到 GitHub Pages；发布 `v*` 标签时，`build.yml` 生成更新清单并提交回 `main`，再触发同一个工作流部署。
 
 下载页会读取 `updates/<channel>.json` 自动填充版本、文件名、大小与 SHA-256；清单读取失败时保留页面里的静态兜底文案。本地预览时用任意静态服务器指向 `site/` 即可。
 
@@ -168,6 +168,10 @@ GitHub Pages 以提交 SHA 作为构建版本并据此去重，在 tag 上直接
 - 自定义下载目录：设置保存在默认数据目录的 `settings.json`，游戏文件存到用户选择的文件夹
 
 首次运行会尝试从旧的 `AppProfessorData/` 迁移游戏库。删除默认数据目录即可清空游戏库、设置与缓存；如果设置过自定义下载目录，还需要删除对应文件夹。
+
+## 交接
+
+完整接手文档见 [docs/HANDOFF-2026-11-08-dsh.md](docs/HANDOFF-2026-11-08-dsh.md)；项目专属 skill 与 agent 的源文件在 [docs/handoff/](docs/handoff/README.md)。
 
 ## 许可证
 
